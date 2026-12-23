@@ -1,0 +1,915 @@
+/* ========== GLOBAL STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #ff9ff3 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* ========== CUSTOM SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border-radius: 10px;
+}
+
+/* ========== HEADER SECTION (YOUR EXISTING .a RULES INTEGRATED) ========== */
+.a {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.a:hover {
+    box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+}
+
+@media(max-width:2560px){
+    .a{
+        padding: 20px 30px;
+    }
+}
+
+/* Logo Section */
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.logo-img i {
+    font-size: 30px;
+    color: white;
+}
+
+/* Location Box */
+.location-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fff5f5, #fff);
+    padding: 10px 18px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(255,107,107,0.2);
+}
+
+.location-box:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(255,107,107,0.2);
+    border-color: #ff6b6b;
+}
+
+.location-box i:first-child {
+    color: #ff6b6b;
+    font-size: 22px;
+}
+
+.location-text p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.location-text p:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.location-text p:last-child {
+    color: #666;
+    font-size: 12px;
+}
+
+/* ========== GRADIENT SEARCH BAR ========== */
+.search-container {
+    position: relative;
+    width: 100%;
+}
+
+.gradient-search {
+    width: 100%;
+    padding: 14px 55px 14px 25px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #ff6b6b, #feca57, #ff9ff3) border-box;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.gradient-search:focus {
+    outline: none;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(255,107,107,0.2);
+}
+
+.search-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border: none;
+    color: white;
+    padding: 8px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+}
+
+/* ========== NAV ICONS (YOUR EXISTING .a .e RULES) ========== */
+.a .e {
+    padding: 0;
+    cursor: pointer;
+}
+
+.a .e .col-md-2 {
+    padding: 0px;
+}
+
+.nav-icon-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f8f9fa, #fff);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-icon-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    box-shadow: 0 10px 25px rgba(255,107,107,0.3);
+}
+
+.nav-icon-card:hover i,
+.nav-icon-card:hover p {
+    color: white !important;
+}
+
+.nav-icon-card i {
+    font-size: 22px;
+    color: #ff6b6b;
+    transition: all 0.3s;
+}
+
+.nav-icon-card p {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.cart-badge {
+    background: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-wrapper {
+    margin-top: 120px;
+    padding: 20px;
+}
+
+/* ========== UP-DOWN SLIDER ========== */
+.slider-section {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.slider-title {
+    text-align: center;
+    color: white;
+    font-weight: 800;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    animation: slideInDown 0.8s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vertical-slider {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slider-item {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.slider-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slider-food-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.slider-food-img {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+}
+
+.slider-food-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slider-food-info {
+    flex: 1;
+    padding: 40px;
+    background: linear-gradient(135deg, #fff, #fef5e7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* .slider-price { */
+    /* font-size: 48px; */
+    /* font-weight: 800; */
+    /* color: #ff6b6b; */
+    /* margin: 20px 0; */
+/* } */
+
+/* ========== FOOD GRID ========== */
+.section-title {
+    text-align: center;
+    color: white;
+    font-weight: 700;
+    margin: 40px 0 30px;
+    font-size: 32px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+}
+
+.food-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+}
+
+.food-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.food-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.food-card:hover .food-img-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Gradient Overlay on Scroll Effect */
+.gradient-overlay-scroll {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,107,107,0.9), rgba(254,202,87,0.9));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-align: center;
+    padding: 20px;
+}
+
+.food-card:hover .gradient-overlay-scroll {
+    opacity: 1;
+}
+
+.food-details {
+    padding: 20px;
+}
+
+.food-name {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.food-price { 
+    font-size: 24px; 
+    font-weight: 800; 
+    color: #ff6b6b; 
+    margin: 10px 0; 
+} 
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+}
+
+/* ========== CART SIDEBAR ========== */
+.cart-sidebar {
+    position: fixed;
+    right: -450px;
+    top: 0;
+    width: 450px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 40px rgba(0,0,0,0.2);
+    z-index: 2000;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #feca57;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    background: #fafafa;
+    border-radius: 12px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background: #dc3545;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ========== LOGIN MODAL ========== */
+.login-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-modal.show {
+    display: flex;
+}
+
+.login-box {
+    background: white;
+    padding: 45px;
+    border-radius: 30px;
+    width: 450px;
+    max-width: 90%;
+    animation: modalSlideIn 0.4s ease;
+    position: relative;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #eee;
+    border-radius: 15px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #ff6b6b;
+}
+
+.gradient-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.gradient-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255,107,107,0.3);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 60px 0 30px;
+    margin-top: 60px;
+}
+
+.footer a {
+    color: #ddd;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #feca57;
+}
+
+.social-icons i {
+    font-size: 28px;
+    margin-right: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.social-icons i:hover {
+    transform: translateY(-3px);
+    color: #feca57;
+}
+
+/* ========== NOTIFICATION ========== */
+.notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    z-index: 10000;
+    animation: slideInRight 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    font-weight: 500;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========== SCROLL GRADIENT EFFECT CLASS ========== */
+.scroll-gradient-effect {
+    transition: all 0.3s ease;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .a {
+        padding: 15px;
+    }
+    .logo-img {
+        width: 45px;
+        height: 45px;
+    }
+    .logo-img i {
+        font-size: 22px;
+    }
+    .slider-food-info {
+        padding: 20px;
+    }
+    .slider-price {
+        font-size: 32px;
+    }
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+/* ========== ADMIN PANEL STYLES ========== */
+.admin-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 4000;
+    justify-content: center;
+    align-items: center;
+}
+.admin-panel.show {
+    display: flex;
+}
+.admin-box {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    width: 550px;
+    max-width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.4s ease;
+    position: relative;
+}
+.admin-box input, .admin-box select, .admin-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.admin-box input:focus, .admin-box select:focus, .admin-box textarea:focus {
+    outline: none;
+    border-color: #ff6b6b;
+}
+.admin-box label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #333;
+}
+.close-admin {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.3s;
+}
+.close-admin:hover {
+    color: #ff6b6b;
+}
+.admin-header {
+    border-bottom: 2px solid #feca57;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+.preview-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 5px;
+}
+
+/* ========== VEG/NON-VEG FILTER BUTTONS ========== */
+.filter-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0 20px;
+}
+
+.filter-btn {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.filter-btn:hover {
+    transform: translateY(-3px);
+    background: white;
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    border: none;
+    box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+}
+
+.filter-btn i {
+    margin-right: 8px;
+}
+
+/* ========== NEW: VERTICAL ELLIPSIS MENU STYLES ========== */
+/* Wrapper for the ellipsis button & dropdown */
+.ellipsis-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+}
+
+/* The clickable ⋮ button */
+.ellipsis-btn {
+    background: linear-gradient(145deg, #fff, #f8f4f0);
+    border: none;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 8px 24px;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    color: #ff6b6b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    line-height: 1;
+}
+
+.ellipsis-btn:hover {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    color: white;
+    transform: scale(0.96);
+    box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+}
+
+/* Cart badge over the ellipsis button */
+.cart-badge-ellipsis {
+    background: #ff4757;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 40px;
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 22px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+/* Dropdown menu container */
+.ellipsis-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    min-width: 250px;
+    border-radius: 28px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(0px);
+    border: 1px solid rgba(255,107,107,0.25);
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.ellipsis-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Each dropdown item */
+.dropdown-menu-item {
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f0e8e0;
+    color: #2d2d2d;
+    background: white;
+}
+
+.dropdown-menu-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu-item i {
+    width: 26px;
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+
+.dropdown-menu-item:hover {
+    background: linear-gradient(95deg, #fff5f0, #fff);
+    padding-left: 28px;
+    color: #ff6b6b;
+}
+
+.dropdown-menu-item:hover i {
+    transform: scale(1.05);
+    color: #ff4757;
+}
+
+/* Special style for user greeting (non-clickable but looks nice) */
+.dropdown-menu-item.user-greeting {
+    background: linear-gradient(135deg, #fff0e6, #ffe6d5);
+    font-weight: 700;
+    color: #ff6b6b;
+    cursor: default;
+    pointer-events: none;
+    border-bottom: 1px solid #ffd8c4;
+}
+
+.dropdown-menu-item.user-greeting i {
+    color: #ff8c42;
+}
+
+/* Optional divider inside dropdown */
+.dropdown-divider {
+    height: 1px;
+    background: #ffe0d4;
+    margin: 6px 0;
+}
+
+/* Responsive adjustments for the new menu */
+@media (max-width: 768px) {
+    .ellipsis-btn {
+        padding: 6px 18px;
+        font-size: 28px;
+    }
+    .ellipsis-dropdown {
+        min-width: 220px;
+        right: -10px;
+        top: 55px;
+    }
+    .dropdown-menu-item {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
